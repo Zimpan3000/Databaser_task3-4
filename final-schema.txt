@@ -1,0 +1,74 @@
+Students(__idnr__, name, login, program)
+UNIQUE(login)
+UNIQUE(idnr,program)
+program --> Program.name
+
+Branches(__name__, __program__)
+program --> Program.name
+
+StudentBranch(__student__, branch, program)
+(student, program) --> Students.(idnr,program)
+(branch, program) --> Branches.(name, program)
+
+
+
+Mandatorybranch(__branch__,__program__, __course__)
+branch,program --> Branches(name,program)
+course --> Courses.code
+
+Recommendedbranch(__branch__,__program__, __course__) 
+branch,program --> Branches(name,program)
+course --> Courses.code
+
+Registered(__student__,__course__) 
+student --> Students.idnr
+course --> Courses.code
+
+Taken(__student__,__course__,grade) 
+student --> Students.idnr
+course --> Courses.code
+grade ∈ {'U','3','4','5'}
+
+Waitinglist(__student__,__course__,position) 
+student --> Students.idnr
+course --> LimitedCourses.code
+UNIQUE(course,position)
+
+Program(__name__, abreviation)
+
+Department(__name__,abreviation)
+UNIQUE(abreviation)
+
+Courses(__code__,name,department,credits)
+department --> Department.name
+
+Classifications(__name__)
+
+Classified(__course__, __classification__)
+course --> course.code
+classification --> classification.name
+
+
+LimitedCourses(__code__,capacity)
+code --> Courses.code
+
+
+PrerequesitesOf(__course__,__prerequisites__)*
+course --> Courses.code
+prerequisites --> Courses.code
+
+
+Hosts(__program__, __departmentName__ )
+program --> Program.name
+departmentName --> Department.name
+
+Mandatoryprogram(__program__,__course__)
+program --> Program.name
+course --> Courses.code
+
+
+
+
+
+
+

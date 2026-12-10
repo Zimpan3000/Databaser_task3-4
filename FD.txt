@@ -1,0 +1,61 @@
+a) 
+  departmentAbbreviation --> departmentName
+  departmentName  -->departmentAbbreviation
+  programName --> programAbbreviation
+
+  studentIdnr --> studentName
+  studentIdnr --> login
+  studentIdnr --> programName
+  studentIdnr --> branchName
+  login --> studentIdnr
+
+ courseCode --> departmentName 
+ courseCode --> courseName
+ courseCode --> credits
+ courseCode --> capacity
+
+ (studentIdnr, courseCode) --> grade
+ (studentIdnr, courseCode) --> position
+ (courseCode, position) --> studentIdnr
+
+ b)
+
+ D(studentIdnr, studentName, login, branchName, programName, programAbbreviation, courseCode, courseName, credits, departmentName, departmentAbbreviation, capacity, classification, grade, position)
+
+
+R1(studentIdnr,courseCode, classification,)
+
+R2(departmentName, departmentAbbreviation)
+
+R3(programName,programAbbreviation)
+
+R4(courseCode, departmentName , courseName, credits, capacity)
+
+R5(studentIdnr, studentName, login, programName, branchName)
+
+R6(studentIdnr, courseCode, grade, position)
+
+
+Where does it fail:
+R1 is not really a useful table as it the classification does belong to the course not the student.
+
+R6 is also not a practical table because it combines grades and waiting-list positions. These represent two different relationships between students and courses. A student on the waiting list would normally not have a grade in that course, while a student who has completed the course would not have a waiting-list position. Therefore, it would make more sense to separate these into two tables.
+
+c) 
+We start by analyzing our relations from b) here we identified that we can see that from R1 that the MVD is courseCode -->> classification
+as classification is independet from the student. From this we can see that this violates 4nf as coursecode is not a super key
+and we can normalize it to
+
+R1(studentIdnr,courseCode)
+
+R2(courseCode,classification)
+
+R3(departmentName, departmentAbbreviation)
+
+R4(programName,programAbbreviation)
+
+R5(courseCode, departmentName , courseName, credits, capacity)
+
+R6(studentIdnr, studentName, login, programName, branchName)
+
+R7(studentIdnr, courseCode, grade, position)
